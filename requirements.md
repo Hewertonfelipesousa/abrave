@@ -3,6 +3,9 @@
 ## Identidade
 
 - Nome: Associação Brasileira de Vaqueiros — ABRAVE.
+- Razão social: ABRAVE — Associação Brasileira de Vaqueiros e Empresários.
+- Endereço institucional: R. Capitão Antônio Vicente, 209 B, CEP 58.500-000, Monteiro — Paraíba.
+- Telefone institucional: (83) 9981-1622.
 - Cores: verde-escuro como principal, dourado como destaque e branco para leitura.
 - Estilo: moderno, institucional, elegante, profissional e relacionado à cultura da vaquejada.
 - Logo oficial do arquivo enviado usada em cabeçalho, rodapé e carteirinha.
