@@ -137,3 +137,68 @@ h1 em, h2 em { font-style: normal; color: var(--gold-600); }
 }
 
 @media print { .private-sidebar, .private-topbar, .dashboard-heading .button, .qr-help { display: none !important; }.private-content { width: 100%; }.private-main { padding: 0; }.digital-card { max-width: 700px; margin: 0 auto; } }
+
+/* Etapa 3 — portal institucional */
+.home-events { padding: 92px 0 98px; }
+.home-event-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+.home-event-card { display: flex; align-items: center; gap: 15px; min-height: 137px; padding: 18px; background: var(--white); border-top: 2px solid var(--green-900); }
+.home-event-card .event-date { flex: 0 0 55px; width: 55px; height: 64px; }
+.home-event-card .event-date strong { font-size: 23px; }
+.home-event-card h3 { font-size: 18px; line-height: 1.08; margin: 6px 0; }
+.home-event-card p { color: var(--muted); display: flex; gap: 5px; align-items: center; font-size: 10px; margin: 0; }
+.partners-strip { background: var(--paper-2); padding: 80px 0 91px; }
+.partner-placeholders { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.partner-placeholders span { min-height: 72px; display: flex; align-items: center; justify-content: center; border: 1px dashed #bfc6be; color: #8b958e; letter-spacing: .14em; font-size: 9px; }
+.official-layout, .privacy-layout, .contact-layout { padding-bottom: 110px; display: grid; grid-template-columns: .9fr 1.1fr; gap: 70px; align-items: start; }
+.official-intro { padding: 27px 29px; background: var(--green-100); border-left: 2px solid var(--gold-600); }
+.official-intro svg { color: var(--green-700); margin-bottom: 31px; }
+.official-intro h2 { font-size: 31px; line-height: 1.04; }
+.official-intro p, .privacy-layout > div > p { color: var(--muted); line-height: 1.7; }
+.official-fields { display: grid; gap: 11px; }
+.official-field { display: grid; gap: 4px; background: var(--white); padding: 17px 19px; border-bottom: 1px solid var(--line); }
+.official-field span { color: var(--gold-700); text-transform: uppercase; letter-spacing: .13em; font-size: 9px; font-weight: 700; }
+.official-field strong { font-family: 'Fraunces', serif; font-size: 20px; font-weight: 600; }
+.official-field small { color: var(--muted); font-size: 10px; }
+.mission-grid { padding-bottom: 110px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+.mission-card { background: var(--white); min-height: 270px; padding: 26px; border-top: 2px solid var(--green-900); }
+.mission-card > span { color: var(--gold-700); font-size: 10px; letter-spacing: .14em; }
+.mission-card svg { display: block; color: var(--gold-600); margin: 45px 0 16px; }
+.mission-card h2 { font-size: 28px; margin-bottom: 8px; }
+.mission-card p { color: var(--muted); font-size: 12px; margin-bottom: 24px; }
+.mission-card .text-link { font-size: 9px; }
+.statute-card { background: var(--white); padding: 34px; margin-bottom: 110px; display: flex; align-items: flex-start; gap: 24px; border-left: 3px solid var(--gold-600); }
+.statute-icon { width: 60px; height: 60px; background: var(--green-100); color: var(--green-800); display: flex; align-items: center; justify-content: center; flex: 0 0 auto; }
+.statute-card h2 { font-size: 31px; margin: 0 0 8px; }
+.statute-card p { max-width: 620px; color: var(--muted); }
+.download-button:disabled { opacity: .55; cursor: not-allowed; }
+.privacy-layout > div > h2 { font-size: 43px; line-height: 1.03; max-width: 420px; }
+.privacy-card { background: var(--green-900); color: var(--paper); padding: 30px; min-height: 210px; }
+.privacy-card svg { color: var(--gold-300); margin-bottom: 26px; }
+.privacy-card strong { display: block; font-family: 'Fraunces', serif; font-size: 25px; }
+.privacy-card p { color: #bdcbc2; font-size: 12px; max-width: 350px; margin: 12px 0 22px; }
+.privacy-card .text-link { color: var(--gold-300); }
+.contact-layout { grid-template-columns: .7fr 1.3fr; }
+.contact-info { display: grid; gap: 1px; }
+.contact-info > div { background: var(--white); padding: 21px; display: grid; grid-template-columns: 27px 1fr; gap: 1px 10px; }
+.contact-info svg { grid-row: span 2; color: var(--gold-700); margin-top: 2px; }
+.contact-info span { color: var(--muted); text-transform: uppercase; letter-spacing: .11em; font-size: 9px; }
+.contact-info strong { font-size: 13px; line-height: 1.4; }
+.contact-card { padding: 31px 34px; }
+.contact-card textarea { width: 100%; resize: vertical; background: var(--paper); border: 1px solid var(--line); border-radius: 2px; padding: 13px; color: var(--ink); font-size: 13px; font-family: inherit; }
+.footer-contact p strong { color: var(--paper); font-size: 10px; line-height: 1.4; }
+
+@media (max-width: 780px) {
+  .home-events { padding: 68px 0 72px; }
+  .home-event-grid, .partner-placeholders, .mission-grid { grid-template-columns: 1fr; }
+  .partners-strip { padding: 65px 0 72px; }
+  .official-layout, .privacy-layout, .contact-layout { display: block; padding-bottom: 75px; }
+  .official-fields, .privacy-card, .contact-card { margin-top: 19px; }
+  .official-intro { padding: 23px; }
+  .mission-grid { padding-bottom: 75px; }
+  .mission-card { min-height: 220px; }
+  .statute-card { margin-bottom: 75px; padding: 22px; display: block; }
+  .statute-card > div + div { margin-top: 20px; }
+  .privacy-layout > div > h2 { font-size: 37px; }
+  .contact-info { margin-bottom: 20px; }
+  .contact-card { padding: 23px 18px; }
+}

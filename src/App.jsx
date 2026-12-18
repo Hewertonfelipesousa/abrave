@@ -19,22 +19,22 @@ const publicNav = [
 ]
 
 const news = [
-  { category: 'Institucional', date: '12 dez 2026', title: 'ABRAVE amplia presença regional e fortalece a representação do vaqueiro', excerpt: 'Novos núcleos de relacionamento aproximam associados, parceiros e comunidades de todo o Brasil.', image: 'https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?auto=format&fit=crop&w=1000&q=80' },
-  { category: 'Formação', date: '05 dez 2026', title: 'Boas práticas para uma vaquejada mais segura e profissional', excerpt: 'Conteúdo orienta organizadores e competidores sobre cuidado, planejamento e responsabilidade.', image: 'https://images.unsplash.com/photo-1534773728080-33d31da27ae5?auto=format&fit=crop&w=1000&q=80' },
-  { category: 'Comunidade', date: '26 nov 2026', title: 'Quando a tradição encontra novas oportunidades', excerpt: 'Histórias de quem transforma a cultura do vaqueiro em trabalho, renda e futuro.', image: 'https://images.unsplash.com/photo-1474511320723-9a56873867b5?auto=format&fit=crop&w=1000&q=80' },
+  { category: 'Conteúdo oficial', date: 'Data a cadastrar', title: 'Título da notícia oficial', excerpt: 'Resumo oficial da notícia a ser publicado pela equipe autorizada da ABRAVE.', image: 'https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?auto=format&fit=crop&w=1000&q=80' },
+  { category: 'Conteúdo oficial', date: 'Data a cadastrar', title: 'Segunda notícia oficial', excerpt: 'Resumo oficial do conteúdo a ser publicado pela equipe autorizada da ABRAVE.', image: 'https://images.unsplash.com/photo-1534773728080-33d31da27ae5?auto=format&fit=crop&w=1000&q=80' },
+  { category: 'Conteúdo oficial', date: 'Data a cadastrar', title: 'Terceira notícia oficial', excerpt: 'Resumo oficial do conteúdo a ser publicado pela equipe autorizada da ABRAVE.', image: 'https://images.unsplash.com/photo-1474511320723-9a56873867b5?auto=format&fit=crop&w=1000&q=80' },
 ]
 
 const events = [
-  { day: '18', month: 'JAN', title: 'Encontro Nacional ABRAVE', place: 'Parque de Exposições — Petrolina, PE', time: '08h às 18h', tag: 'Presencial' },
-  { day: '02', month: 'FEV', title: 'Roda de conversa: futuro da vaquejada', place: 'Transmissão online', time: '19h30', tag: 'Online' },
-  { day: '22', month: 'FEV', title: 'Circuito de relacionamento regional', place: 'Juazeiro do Norte, CE', time: '14h às 20h', tag: 'Regional' },
+  { day: '--', month: '---', title: 'Evento oficial a cadastrar', place: 'Local oficial a cadastrar', time: 'Horário a cadastrar', tag: 'Agenda' },
+  { day: '--', month: '---', title: 'Segundo evento oficial a cadastrar', place: 'Local oficial a cadastrar', time: 'Horário a cadastrar', tag: 'Agenda' },
+  { day: '--', month: '---', title: 'Terceiro evento oficial a cadastrar', place: 'Local oficial a cadastrar', time: 'Horário a cadastrar', tag: 'Agenda' },
 ]
 
 const directors = [
-  { name: 'José Augusto Alves', role: 'Presidente', initials: 'JA' },
-  { name: 'Maria Clara Bezerra', role: 'Vice-presidente', initials: 'MC' },
-  { name: 'Rafael Dantas', role: 'Diretor financeiro', initials: 'RD' },
-  { name: 'Ana Paula Moura', role: 'Diretora de relações institucionais', initials: 'AP' },
+  { name: 'Nome oficial a cadastrar', role: 'Presidente', initials: '—' },
+  { name: 'Nome oficial a cadastrar', role: 'Vice-presidente', initials: '—' },
+  { name: 'Nome oficial a cadastrar', role: 'Diretor(a) financeiro(a)', initials: '—' },
+  { name: 'Nome oficial a cadastrar', role: 'Diretor(a) de relações institucionais', initials: '—' },
 ]
 
 function navigate(path) {
@@ -82,8 +82,8 @@ function Footer() {
   return <footer className="site-footer">
     <div className="footer-top container">
     <div className="footer-brand"><img src={logo} alt="Logo ABRAVE" /><p>Representar, organizar e fortalecer quem vive a cultura do vaqueiro e empreende em torno dela.</p><div className="socials"><span><Images size={17} /></span><span><Mail size={17} /></span><span><Phone size={17} /></span></div></div>
-      <div className="footer-column"><span className="footer-label">Navegue</span><button onClick={() => navigate('/quem-somos')}>Quem somos</button><button onClick={() => navigate('/diretoria')}>Diretoria</button><button onClick={() => navigate('/noticias')}>Notícias</button><button onClick={() => navigate('/eventos')}>Eventos</button></div>
-      <div className="footer-column"><span className="footer-label">Participe</span><button onClick={() => navigate('/associe-se')}>Associe-se</button><button onClick={() => navigate('/login')}>Área do associado</button><button onClick={() => navigate('/carteirinha')}>Valide uma carteirinha</button><button onClick={() => navigate('/transparencia')}>Transparência</button></div>
+      <div className="footer-column"><span className="footer-label">Institucional</span><button onClick={() => navigate('/quem-somos')}>Quem somos</button><button onClick={() => navigate('/historia')}>História da ABRAVE</button><button onClick={() => navigate('/missao-valores')}>Missão, visão e valores</button><button onClick={() => navigate('/diretoria')}>Diretoria</button><button onClick={() => navigate('/estatuto')}>Estatuto</button></div>
+      <div className="footer-column"><span className="footer-label">Participe</span><button onClick={() => navigate('/associe-se')}>Associe-se</button><button onClick={() => navigate('/associados')}>Associados</button><button onClick={() => navigate('/login')}>Área do associado</button><button onClick={() => navigate('/transparencia')}>Transparência</button><button onClick={() => navigate('/contato')}>Contato</button></div>
       <div className="footer-contact"><span className="footer-label">Fale com a ABRAVE</span><p><strong>ABRAVE — Associação Brasileira de Vaqueiros e Empresários</strong></p><p><Mail size={15} /> contato@abrave.org.br</p><p><Phone size={15} /> (83) 9981-1622</p><p><MapPin size={15} /> R. Capitão Antônio Vicente, 209 B · CEP 58.500-000</p><p><MapPin size={15} /> Monteiro · Paraíba</p></div>
     </div>
     <div className="footer-bottom"><div className="container"><span>© 2026 ABRAVE. Todos os direitos reservados.</span><span>Protótipo demonstrativo · Dados fictícios</span></div></div>
@@ -103,28 +103,56 @@ function HomePage() {
     <section className="hero-section">
       <div className="hero-backdrop" />
       <div className="container hero-grid">
-        <div className="hero-copy"><Eyebrow light>Representação · tradição · futuro</Eyebrow><h1>A tradição que nos move.<br /><em>A organização que nos fortalece.</em></h1><p className="hero-lead">A ABRAVE existe para dar voz, estrutura e novas possibilidades a quem vive a cultura do vaqueiro em todo o Brasil.</p><div className="hero-actions"><ActionButton onClick={() => navigate('/associe-se')}>Faça parte da ABRAVE</ActionButton><button className="hero-secondary" onClick={() => navigate('/quem-somos')}>Conheça a associação <ArrowRight size={17} /></button></div><div className="hero-proof"><div><strong>+2.500</strong><span>associados ativos</span></div><div><strong>14 anos</strong><span>de representação</span></div><div><strong>27 UFs</strong><span>em conexão</span></div></div></div>
+        <div className="hero-copy"><Eyebrow light>Representação · tradição · futuro</Eyebrow><h1>A tradição que nos move.<br /><em>A organização que nos fortalece.</em></h1><p className="hero-lead">A apresentação institucional oficial da ABRAVE será publicada nesta área após validação da associação.</p><div className="hero-actions"><ActionButton onClick={() => navigate('/associe-se')}>Faça parte da ABRAVE</ActionButton><button className="hero-secondary" onClick={() => navigate('/quem-somos')}>Conheça a associação <ArrowRight size={17} /></button></div><div className="hero-proof"><div><strong>Representar</strong><span>voz institucional</span></div><div><strong>Organizar</strong><span>rede associativa</span></div><div><strong>Fortalecer</strong><span>cultura e negócios</span></div></div></div>
         <div className="hero-visual"><div className="hero-image-wrap"><img src="https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?auto=format&fit=crop&w=1200&q=85" alt="Cavalo em campo aberto" /><div className="hero-image-overlay" /></div><div className="hero-stamp"><span>ABRAVE</span><strong>Vaqueiros<br />do Brasil</strong><small>desde 2012</small></div><div className="hero-note"><span className="note-line" /><div><strong>Representar é estar presente.</strong><span>Na pista, no campo e nas decisões.</span></div></div></div>
       </div>
       <div className="hero-bottom container"><span>Associação Brasileira de Vaqueiros</span><span className="scroll-cue"><span />Role para conhecer</span></div>
     </section>
 
-    <section className="intro-section container"><div className="intro-mark">“</div><div className="intro-copy"><Eyebrow>Nosso compromisso</Eyebrow><h2>Um movimento feito por quem conhece o chão.</h2><p>Somos uma associação nacional, construída no diálogo com vaqueiros, organizadores, criadores, empresários e todos que fazem essa cultura acontecer. Aqui, tradição e profissionalização caminham juntas.</p><button className="text-link" onClick={() => navigate('/quem-somos')}>Nossa história <ArrowRight size={17} /></button></div><div className="intro-side"><div className="vertical-rule" /><span>01 / 03</span><strong>Presença<br />que gera<br />confiança.</strong></div></section>
+    <section className="intro-section container"><div className="intro-mark">“</div><div className="intro-copy"><Eyebrow>Nosso compromisso</Eyebrow><h2>Um movimento feito por quem conhece o chão.</h2><p>Esta área está preparada para receber a apresentação institucional oficial da ABRAVE, conforme texto aprovado pela associação.</p><button className="text-link" onClick={() => navigate('/quem-somos')}>Conheça a associação <ArrowRight size={17} /></button></div><div className="intro-side"><div className="vertical-rule" /><span>01 / 03</span><strong>Presença<br />que gera<br />confiança.</strong></div></section>
 
-    <section className="numbers-section"><div className="container"><SectionHeading eyebrow="ABRAVE em números" title="A força de uma rede que não para de crescer." text="Cada número representa uma história, uma parceria e uma oportunidade de seguir avançando." light /><div className="number-grid"><div className="number-card"><span>01</span><strong>+2.500</strong><p>associados conectados ao movimento</p></div><div className="number-card number-card-featured"><span>02</span><strong>27</strong><p>estados alcançados pela nossa atuação</p><div className="number-card-mark">ABRAVE</div></div><div className="number-card"><span>03</span><strong>14</strong><p>anos defendendo a cultura do vaqueiro</p></div></div></div></section>
+    <section className="numbers-section"><div className="container"><SectionHeading eyebrow="ABRAVE em números" title="Informação institucional organizada." text="Os indicadores oficiais serão cadastrados e publicados pelo painel administrativo." light /><div className="number-grid"><div className="number-card"><span>01</span><strong>A cadastrar</strong><p>Total oficial de associados</p></div><div className="number-card number-card-featured"><span>02</span><strong>A cadastrar</strong><p>Estados ou regiões alcançados</p><div className="number-card-mark">ABRAVE</div></div><div className="number-card"><span>03</span><strong>A cadastrar</strong><p>Tempo oficial de atuação</p></div></div></div></section>
 
     <section className="news-section container"><SectionHeading eyebrow="Da nossa rede" title="Acontece na ABRAVE" text="Informação, encontros e histórias de quem faz a diferença." action={{ label: 'Ver todas as notícias', onClick: () => navigate('/noticias') }} /><div className="news-grid">{news.map((item, index) => <article className={`news-card ${index === 0 ? 'news-card-large' : ''}`} key={item.title}><div className="news-image"><img src={item.image} alt="" /><span>{item.category}</span></div><div className="news-body"><span className="card-date">{item.date}</span><h3>{item.title}</h3><p>{item.excerpt}</p><button className="icon-link" onClick={() => navigate('/noticias')} aria-label={`Ler ${item.title}`}><ArrowUpRight /></button></div></article>)}</div></section>
 
+    <section className="home-events container"><SectionHeading eyebrow="Agenda pública" title="Próximos eventos" text="A agenda oficial será publicada pela equipe autorizada da ABRAVE." action={{ label: 'Ver agenda', onClick: () => navigate('/eventos') }} /><div className="home-event-grid">{events.slice(0, 3).map(event => <div className="home-event-card" key={event.title}><div className="event-date"><strong>{event.day}</strong><span>{event.month}</span></div><div><span className="event-tag">{event.tag}</span><h3>{event.title}</h3><p><MapPin size={14} />{event.place}</p></div></div>)}</div></section>
+    <section className="partners-strip"><div className="container"><SectionHeading eyebrow="Parcerias" title="Parceiros e patrocinadores" text="Marcas e instituições parceiras serão exibidas somente após cadastro e autorização." /><div className="partner-placeholders"><span>LOGO A CADASTRAR</span><span>LOGO A CADASTRAR</span><span>LOGO A CADASTRAR</span><span>LOGO A CADASTRAR</span></div></div></section>
     <section className="membership-strip"><div className="container membership-grid"><div><Eyebrow light>Seu próximo passo</Eyebrow><h2>Faça parte de quem<br /><em>faz acontecer.</em></h2></div><div><p>Associe-se à ABRAVE, tenha acesso à sua carteirinha digital e acompanhe de perto as oportunidades da nossa rede.</p><ActionButton onClick={() => navigate('/associe-se')}>Quero me associar</ActionButton></div></div></section>
   </PublicLayout>
 }
 
 function AboutPage() {
-  return <PublicLayout><div className="inner-hero"><div className="container"><Eyebrow light>Quem somos</Eyebrow><h1>Uma voz nacional<br /><em>com raízes profundas.</em></h1><p>Organização, pertencimento e futuro para a cultura do vaqueiro.</p></div></div><section className="container story-section"><div className="story-lead"><Eyebrow>Desde 2012</Eyebrow><h2>Nascemos para conectar quem faz a vaquejada acontecer.</h2></div><div className="story-copy"><p>A ABRAVE é uma associação brasileira dedicada à representação e ao desenvolvimento dos vaqueiros e de toda a cadeia que mantém viva essa cultura. Nosso trabalho aproxima pessoas, fortalece negócios e ajuda a transformar reconhecimento em oportunidade.</p><p>Mais do que um cadastro, ser associado é participar de uma rede que valoriza a história, defende boas práticas e olha para o futuro com responsabilidade.</p><div className="story-signature"><span /><strong>Tradição com direção.</strong></div></div></section><section className="values-section"><div className="container"><SectionHeading eyebrow="O que nos guia" title="Princípios que viram atitude." /><div className="values-grid"><div><span>01</span><ShieldCheck /><h3>Representação</h3><p>Estar presente onde as decisões que impactam nossa cultura acontecem.</p></div><div><span>02</span><UsersRound /><h3>Pertencimento</h3><p>Construir uma rede em que cada associado reconhece seu lugar e seu valor.</p></div><div><span>03</span><BarChart3 /><h3>Desenvolvimento</h3><p>Estimular profissionalização, oportunidades e novas formas de crescimento.</p></div></div></div></section></PublicLayout>
+  return <PublicLayout><div className="inner-hero"><div className="container"><Eyebrow light>Quem somos</Eyebrow><h1>Uma voz nacional<br /><em>com raízes profundas.</em></h1><p>Organização, pertencimento e futuro para a cultura do vaqueiro.</p></div></div><section className="container story-section"><div className="story-lead"><Eyebrow>História oficial</Eyebrow><h2>Uma apresentação institucional pronta para receber o conteúdo aprovado.</h2></div><div className="story-copy"><p>O texto oficial sobre a ABRAVE será cadastrado pela equipe autorizada e publicado nesta página.</p><p>A estrutura já está preparada para receber história, atuação, documentos e demais informações institucionais.</p><div className="story-signature"><span /><strong>Conteúdo oficial a cadastrar.</strong></div></div></section><section className="values-section"><div className="container"><SectionHeading eyebrow="O que nos guia" title="Princípios que viram atitude." /><div className="values-grid"><div><span>01</span><ShieldCheck /><h3>Representação</h3><p>Texto oficial a cadastrar.</p></div><div><span>02</span><UsersRound /><h3>Pertencimento</h3><p>Texto oficial a cadastrar.</p></div><div><span>03</span><BarChart3 /><h3>Desenvolvimento</h3><p>Texto oficial a cadastrar.</p></div></div></div></section></PublicLayout>
+}
+
+function OfficialField({ label, children = 'Conteúdo oficial a cadastrar' }) {
+  return <div className="official-field"><span>{label}</span><strong>{children}</strong><small>Campo preparado para publicação pelo painel administrativo.</small></div>
+}
+
+function HistoryPage() {
+  return <PublicLayout><div className="page-heading container"><Eyebrow>História da ABRAVE</Eyebrow><h1>Uma história que<br /><em>será contada aqui.</em></h1><p>Esta página está pronta para receber a linha do tempo oficial da associação.</p></div><section className="container official-layout"><div className="official-intro"><ShieldCheck size={25} /><h2>Conteúdo institucional em preparação.</h2><p>A diretoria poderá cadastrar a história, os marcos e os documentos de fundação da ABRAVE pelo painel administrativo.</p></div><div className="official-fields"><OfficialField label="Ano de fundação" /><OfficialField label="Marco inicial" /><OfficialField label="Linha do tempo" /><OfficialField label="Texto oficial da história" /></div></section></PublicLayout>
+}
+
+function MissionValuesPage() {
+  const cards = [['Missão', ShieldCheck], ['Visão', Landmark], ['Valores', UsersRound]]
+  return <PublicLayout><div className="inner-hero"><div className="container"><Eyebrow light>Diretrizes institucionais</Eyebrow><h1>O que orienta<br /><em>a ABRAVE.</em></h1><p>Missão, visão e valores oficiais em uma apresentação clara e pública.</p></div></div><section className="container mission-grid">{cards.map(([label, Icon], index) => <article className="mission-card" key={label}><span>0{index + 1}</span><Icon size={24} /><h2>{label}</h2><p>Texto oficial de {label.toLowerCase()} a cadastrar.</p><button className="text-link" onClick={() => navigate('/contato')}>Solicitar atualização <ArrowRight size={15} /></button></article>)}</section></PublicLayout>
+}
+
+function StatutePage() {
+  return <PublicLayout><div className="page-heading container"><Eyebrow>Documento institucional</Eyebrow><h1>Estatuto<br /><em>da ABRAVE.</em></h1><p>O documento oficial será disponibilizado nesta página após cadastro e aprovação.</p></div><section className="container statute-card"><div className="statute-icon"><FileText size={28} /></div><div><Eyebrow>Publicação oficial</Eyebrow><h2>Estatuto social</h2><p>PDF oficial a cadastrar. A publicação deverá respeitar as regras de transparência e a versão aprovada pela associação.</p><button className="download-button" disabled><Download size={16} /> PDF ainda não cadastrado</button></div></section></PublicLayout>
+}
+
+function AssociatesPage() {
+  return <PublicLayout><div className="inner-hero"><div className="container"><Eyebrow light>Privacidade e associação</Eyebrow><h1>Associados com<br /><em>respeito à privacidade.</em></h1><p>A ABRAVE não exibirá uma lista pública de associados sem autorização e base legal adequada.</p></div></div><section className="container privacy-layout"><div><Eyebrow>Regra pública</Eyebrow><h2>Dados pessoais não ficam expostos.</h2><p>Esta página está preparada para publicar somente informações institucionais autorizadas, como números agregados, categorias ou reconhecimentos previamente aprovados.</p></div><div className="privacy-card"><ShieldCheck size={25} /><strong>Portal preparado para LGPD</strong><p>Nome, CPF, telefone, endereço, situação financeira e documentos permanecem em área protegida do associado.</p><button className="text-link" onClick={() => navigate('/contato')}>Falar com a ABRAVE <ArrowRight size={15} /></button></div></section></PublicLayout>
+}
+
+function ContactPage() {
+  const [sent, setSent] = useState(false)
+  return <PublicLayout><div className="page-heading container"><Eyebrow>Fale com a ABRAVE</Eyebrow><h1>Estamos prontos<br /><em>para ouvir você.</em></h1><p>Use os canais oficiais ou envie uma mensagem demonstrativa pelo formulário.</p></div><section className="container contact-layout"><div className="contact-info"><div><Phone size={19} /><span>Telefone oficial</span><strong>(83) 9981-1622</strong></div><div><MapPin size={19} /><span>Endereço oficial</span><strong>R. Capitão Antônio Vicente, 209 B<br />CEP 58.500-000 · Monteiro — PB</strong></div><div><Mail size={19} /><span>E-mail</span><strong>Contato oficial a cadastrar</strong></div></div><div className="form-card contact-card">{sent ? <div className="success-state"><div className="success-icon"><CheckCircle2 size={30} /></div><Eyebrow>Mensagem registrada</Eyebrow><h2>Obrigado pelo<br /><em>contato.</em></h2><p>Este formulário é demonstrativo e ainda não envia mensagens para a equipe.</p><ActionButton onClick={() => setSent(false)}>Enviar outra mensagem</ActionButton></div> : <form onSubmit={(e) => { e.preventDefault(); setSent(true) }}><div className="form-card-head"><div><Eyebrow>Formulário de contato</Eyebrow><h2>Como podemos ajudar?</h2></div></div><div className="form-grid"><label>Nome *<input required placeholder="Seu nome" /></label><label>E-mail *<input required type="email" placeholder="voce@email.com" /></label><label className="span-2">Assunto *<select required defaultValue=""><option value="" disabled>Selecione um assunto</option><option>Informações institucionais</option><option>Associação</option><option>Eventos</option><option>Outro</option></select></label><label className="span-2">Mensagem *<textarea required placeholder="Escreva sua mensagem" rows="5" /></label></div><ActionButton type="submit" full>Enviar mensagem</ActionButton><p className="form-demo-note"><LockKeyhole size={14} /> Protótipo demonstrativo · nenhum dado é enviado.</p></form>}</div></section></PublicLayout>
 }
 
 function DirectorsPage() {
-  return <PublicLayout><div className="page-heading container"><Eyebrow>Gestão ABRAVE</Eyebrow><h1>Quem conduz<br /><em>o nosso caminho.</em></h1><p>Uma diretoria próxima, presente e comprometida com o avanço da associação.</p></div><section className="container director-layout"><div className="director-note"><div className="director-note-line" /><p>“A força da ABRAVE está na união de histórias diferentes com um mesmo propósito.”</p><span>José Augusto Alves · Presidente</span></div><div className="director-grid">{directors.map((director, index) => <div className={`director-card ${index === 0 ? 'director-card-main' : ''}`} key={director.name}><div className="director-avatar"><span>{director.initials}</span>{index === 0 && <BadgeCheck size={17} />}</div><span>{director.role}</span><h3>{director.name}</h3><button className="circle-arrow"><ArrowUpRight size={17} /></button></div>)}</div></section><section className="board-strip"><div className="container board-inner"><Building2 size={28} /><div><Eyebrow>Governança</Eyebrow><h2>Transparência começa dentro de casa.</h2></div><button className="text-link" onClick={() => navigate('/transparencia')}>Acessar portal da transparência <ArrowRight size={17} /></button></div></section></PublicLayout>
+  return <PublicLayout><div className="page-heading container"><Eyebrow>Gestão ABRAVE</Eyebrow><h1>Quem conduz<br /><em>o nosso caminho.</em></h1><p>Os nomes e cargos oficiais serão cadastrados e publicados pela diretoria autorizada.</p></div><section className="container director-layout"><div className="director-note"><div className="director-note-line" /><p>“A mensagem oficial da diretoria será publicada nesta área.”</p><span>Declaração oficial a cadastrar</span></div><div className="director-grid">{directors.map((director, index) => <div className={`director-card ${index === 0 ? 'director-card-main' : ''}`} key={`${director.role}-${index}`}><div className="director-avatar"><span>{director.initials}</span>{index === 0 && <BadgeCheck size={17} />}</div><span>{director.role}</span><h3>{director.name}</h3><button className="circle-arrow"><ArrowUpRight size={17} /></button></div>)}</div></section><section className="board-strip"><div className="container board-inner"><Building2 size={28} /><div><Eyebrow>Governança</Eyebrow><h2>Transparência começa dentro de casa.</h2></div><button className="text-link" onClick={() => navigate('/transparencia')}>Acessar portal da transparência <ArrowRight size={17} /></button></div></section></PublicLayout>
 }
 
 function SignupPage() {
@@ -194,15 +222,45 @@ function AdminOverview() {
 function App() {
   const [path, setPath] = useState(window.location.pathname)
   useEffect(() => { const handler = () => setPath(window.location.pathname); window.addEventListener('popstate', handler); return () => window.removeEventListener('popstate', handler) }, [])
+  useEffect(() => {
+    const metadata = {
+      '/': ['ABRAVE — Associação Brasileira de Vaqueiros', 'Portal institucional da Associação Brasileira de Vaqueiros e Empresários.'],
+      '/quem-somos': ['Quem somos — ABRAVE', 'Conheça a estrutura institucional da ABRAVE.'],
+      '/historia': ['História da ABRAVE', 'Página institucional preparada para receber a história oficial da ABRAVE.'],
+      '/missao-valores': ['Missão, visão e valores — ABRAVE', 'Diretrizes institucionais oficiais da ABRAVE.'],
+      '/diretoria': ['Diretoria — ABRAVE', 'Conheça a estrutura de gestão oficial da ABRAVE.'],
+      '/estatuto': ['Estatuto — ABRAVE', 'Documento institucional oficial da ABRAVE.'],
+      '/associe-se': ['Associe-se — ABRAVE', 'Conheça o fluxo demonstrativo de associação à ABRAVE.'],
+      '/associados': ['Associados e privacidade — ABRAVE', 'Informações públicas sobre associação e proteção de dados.'],
+      '/eventos': ['Eventos — ABRAVE', 'Agenda pública de eventos da ABRAVE.'],
+      '/noticias': ['Notícias — ABRAVE', 'Notícias e comunicados oficiais da ABRAVE.'],
+      '/galeria': ['Galeria — ABRAVE', 'Galeria institucional da ABRAVE.'],
+      '/transparencia': ['Transparência — ABRAVE', 'Portal público de transparência da ABRAVE.'],
+      '/contato': ['Contato — ABRAVE', 'Canais oficiais de contato da ABRAVE.'],
+    }
+    const [title, description] = metadata[path] || ['ABRAVE — Área restrita', 'Área restrita da plataforma ABRAVE.']
+    document.title = title
+    let meta = document.querySelector('meta[name="description"]')
+    if (!meta) { meta = document.createElement('meta'); meta.name = 'description'; document.head.appendChild(meta) }
+    meta.content = description
+    let robots = document.querySelector('meta[name="robots"]')
+    if (!robots) { robots = document.createElement('meta'); robots.name = 'robots'; document.head.appendChild(robots) }
+    robots.content = path.startsWith('/admin') || path.startsWith('/associado') || path === '/carteirinha' || path === '/login' ? 'noindex, nofollow' : 'index, follow'
+  }, [path])
   const page = useMemo(() => {
     if (path === '/') return <HomePage />
     if (path === '/quem-somos') return <AboutPage />
+    if (path === '/historia') return <HistoryPage />
+    if (path === '/missao-valores') return <MissionValuesPage />
     if (path === '/diretoria') return <DirectorsPage />
+    if (path === '/estatuto') return <StatutePage />
     if (path === '/associe-se') return <SignupPage />
+    if (path === '/associados') return <AssociatesPage />
     if (path === '/noticias') return <NewsPage />
     if (path === '/eventos') return <EventsPage />
     if (path === '/galeria') return <GalleryPage />
     if (path === '/transparencia') return <TransparencyPage />
+    if (path === '/contato') return <ContactPage />
     if (path === '/login') return <LoginPage />
     if (path === '/associado') return <MemberDashboard />
     if (path === '/carteirinha') return <CardPage />

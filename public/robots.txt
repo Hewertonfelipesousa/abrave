@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /associado
+Disallow: /carteirinha
+Disallow: /login

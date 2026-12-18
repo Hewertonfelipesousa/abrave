@@ -1,4 +1,4 @@
-# Requisitos do protótipo ABRAVE
+# Requisitos do portal ABRAVE
 
 ## Identidade
 
@@ -9,6 +9,7 @@
 - Cores: verde-escuro como principal, dourado como destaque e branco para leitura.
 - Estilo: moderno, institucional, elegante, profissional e relacionado à cultura da vaquejada.
 - Logo oficial do arquivo enviado usada em cabeçalho, rodapé e carteirinha.
+- Conteúdo institucional não confirmado não deve ser apresentado como fato. O portal deve usar campos oficiais a cadastrar até a validação da associação.
 
 ## Telas públicas
 
@@ -21,6 +22,11 @@
 - Eventos.
 - Galeria.
 - Portal da transparência.
+- História da ABRAVE.
+- Missão, visão e valores.
+- Estatuto.
+- Associados, com proteção de dados pessoais.
+- Contato.
 
 ## Telas privadas demonstrativas
 
@@ -55,3 +61,12 @@
 - Foco visível e controles com labels.
 - Rotas disponíveis em `public/manus-routes.json`.
 - Código organizado para substituição posterior dos dados demonstrativos por API.
+
+## Etapa 3 — portal institucional
+
+- Todas as páginas públicas obrigatórias devem possuir rota funcional e navegação responsiva.
+- A página inicial deve apresentar banner visual, associação, acesso do associado, notícias, eventos, transparência e parceiros preparados para cadastro.
+- Notícias, eventos, diretoria, indicadores, estatuto e parceiros devem ser alimentados posteriormente pelo painel administrativo.
+- O portal deve exibir o endereço e telefone oficiais informados pela ABRAVE.
+- SEO básico deve ser preparado por rota, com títulos, descrições e manifesto público de rotas.
+- Esta etapa não inclui banco de dados real, autenticação real, PIX real, publicação de conteúdo pelo painel ou publicação em produção.
