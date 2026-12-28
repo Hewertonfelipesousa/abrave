@@ -8,6 +8,7 @@ import { auth } from './server/auth.js'
 const authHandler = toNodeHandler(auth)
 
 export default defineConfig({
+  base: '/abrave/',
   plugins: [
     react(),
     {
