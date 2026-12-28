@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
+import { AssociationSignupPage, AssociationAdminPage, AdminPortalPage, MemberAssociationPage, DigitalAssociationCardPage } from './association'
 import {
   ArrowRight, ArrowUpRight, BarChart3, BadgeCheck, Bell, Building2, CalendarDays, CheckCircle2,
-  ChevronRight, CircleDollarSign, Clock3, CreditCard, Download, Eye, ExternalLink,
+  ChevronRight, CircleDollarSign, ClipboardList, Clock3, CreditCard, Download, Eye, ExternalLink,
   FileText, Images, Landmark, LineChart, LockKeyhole, Mail, MapPin, Menu,
   Newspaper, Phone, QrCode, Receipt, Search, Settings, ShieldCheck, UserCheck,
   UserRound, UsersRound, WalletCards, X
@@ -29,6 +30,24 @@ const events = [
   { day: '--', month: '---', title: 'Segundo evento oficial a cadastrar', place: 'Local oficial a cadastrar', time: 'Horário a cadastrar', tag: 'Agenda' },
   { day: '--', month: '---', title: 'Terceiro evento oficial a cadastrar', place: 'Local oficial a cadastrar', time: 'Horário a cadastrar', tag: 'Agenda' },
 ]
+
+function usePublicContent(type) {
+  const [items, setItems] = useState([])
+  const [state, setState] = useState({ loading: true, error: '' })
+  useEffect(() => {
+    let active = true
+    setState({ loading: true, error: '' })
+    fetch(`/api/content/public?type=${type}`).then(async response => {
+      const payload = await response.json().catch(() => ({}))
+      if (!response.ok) throw new Error(payload.error || 'Não foi possível carregar o conteúdo.')
+      if (active) setItems(payload.items || [])
+    }).catch(error => { if (active) setState({ loading: false, error: error.message }) }).finally(() => { if (active) setState(current => ({ ...current, loading: false })) })
+    return () => { active = false }
+  }, [type])
+  return { items, ...state }
+}
+
+function contentDate(value) { return value ? new Date(value).toLocaleDateString('pt-BR') : 'Data oficial a cadastrar' }
 
 const directors = [
   { name: 'Nome oficial a cadastrar', role: 'Presidente', initials: '—' },
@@ -99,6 +118,10 @@ function SectionHeading({ eyebrow, title, text, action, light = false }) {
 }
 
 function HomePage() {
+  const newsContent = usePublicContent('noticia')
+  const eventContent = usePublicContent('evento')
+  const homeNews = newsContent.items.slice(0, 3)
+  const homeEvents = eventContent.items.slice(0, 3)
   return <PublicLayout>
     <section className="hero-section">
       <div className="hero-backdrop" />
@@ -113,9 +136,9 @@ function HomePage() {
 
     <section className="numbers-section"><div className="container"><SectionHeading eyebrow="ABRAVE em números" title="Informação institucional organizada." text="Os indicadores oficiais serão cadastrados e publicados pelo painel administrativo." light /><div className="number-grid"><div className="number-card"><span>01</span><strong>A cadastrar</strong><p>Total oficial de associados</p></div><div className="number-card number-card-featured"><span>02</span><strong>A cadastrar</strong><p>Estados ou regiões alcançados</p><div className="number-card-mark">ABRAVE</div></div><div className="number-card"><span>03</span><strong>A cadastrar</strong><p>Tempo oficial de atuação</p></div></div></div></section>
 
-    <section className="news-section container"><SectionHeading eyebrow="Da nossa rede" title="Acontece na ABRAVE" text="Informação, encontros e histórias de quem faz a diferença." action={{ label: 'Ver todas as notícias', onClick: () => navigate('/noticias') }} /><div className="news-grid">{news.map((item, index) => <article className={`news-card ${index === 0 ? 'news-card-large' : ''}`} key={item.title}><div className="news-image"><img src={item.image} alt="" /><span>{item.category}</span></div><div className="news-body"><span className="card-date">{item.date}</span><h3>{item.title}</h3><p>{item.excerpt}</p><button className="icon-link" onClick={() => navigate('/noticias')} aria-label={`Ler ${item.title}`}><ArrowUpRight /></button></div></article>)}</div></section>
+    <section className="news-section container"><SectionHeading eyebrow="Da nossa rede" title="Acontece na ABRAVE" text="Informação, encontros e histórias de quem faz a diferença." action={{ label: 'Ver todas as notícias', onClick: () => navigate('/noticias') }} /><div className="news-grid">{newsContent.loading ? <div className="association-data-state"><p>Carregando notícias publicadas...</p></div> : newsContent.error ? <div className="association-alert">{newsContent.error}</div> : homeNews.length ? homeNews.map((item, index) => <article className={`news-card ${index === 0 ? 'news-card-large' : ''}`} key={item.id}><div className="news-image">{item.image_url && <img src={item.image_url} alt="" />}<span>{item.category || 'Notícia'}</span></div><div className="news-body"><span className="card-date">{contentDate(item.published_at)}</span><h3>{item.title}</h3><p>{item.body || 'Conteúdo oficial publicado pela ABRAVE.'}</p><button className="icon-link" onClick={() => navigate('/noticias')} aria-label={`Ler ${item.title}`}><ArrowUpRight /></button></div></article>) : <div className="association-data-state"><p>Nenhuma notícia oficial publicada.</p></div>}</div></section>
 
-    <section className="home-events container"><SectionHeading eyebrow="Agenda pública" title="Próximos eventos" text="A agenda oficial será publicada pela equipe autorizada da ABRAVE." action={{ label: 'Ver agenda', onClick: () => navigate('/eventos') }} /><div className="home-event-grid">{events.slice(0, 3).map(event => <div className="home-event-card" key={event.title}><div className="event-date"><strong>{event.day}</strong><span>{event.month}</span></div><div><span className="event-tag">{event.tag}</span><h3>{event.title}</h3><p><MapPin size={14} />{event.place}</p></div></div>)}</div></section>
+    <section className="home-events container"><SectionHeading eyebrow="Agenda pública" title="Próximos eventos" text="A agenda oficial será publicada pela equipe autorizada da ABRAVE." action={{ label: 'Ver agenda', onClick: () => navigate('/eventos') }} /><div className="home-event-grid">{eventContent.loading ? <div className="association-data-state"><p>Carregando agenda publicada...</p></div> : homeEvents.length ? homeEvents.map(event => <div className="home-event-card" key={event.id}><div className="event-date"><strong>{event.starts_at ? new Date(event.starts_at).getDate() : '--'}</strong><span>{event.starts_at ? new Date(event.starts_at).toLocaleDateString('pt-BR', { month: 'short' }).replace('.', '') : '---'}</span></div><div><span className="event-tag">{event.event_status || 'Agenda'}</span><h3>{event.title}</h3><p><MapPin size={14} />{event.location || 'Local oficial a cadastrar'}</p></div></div>) : <div className="association-data-state"><p>Nenhum evento oficial publicado.</p></div>}</div></section>
     <section className="partners-strip"><div className="container"><SectionHeading eyebrow="Parcerias" title="Parceiros e patrocinadores" text="Marcas e instituições parceiras serão exibidas somente após cadastro e autorização." /><div className="partner-placeholders"><span>LOGO A CADASTRAR</span><span>LOGO A CADASTRAR</span><span>LOGO A CADASTRAR</span><span>LOGO A CADASTRAR</span></div></div></section>
     <section className="membership-strip"><div className="container membership-grid"><div><Eyebrow light>Seu próximo passo</Eyebrow><h2>Faça parte de quem<br /><em>faz acontecer.</em></h2></div><div><p>Associe-se à ABRAVE, tenha acesso à sua carteirinha digital e acompanhe de perto as oportunidades da nossa rede.</p><ActionButton onClick={() => navigate('/associe-se')}>Quero me associar</ActionButton></div></div></section>
   </PublicLayout>
@@ -163,11 +186,13 @@ function SignupPage() {
 }
 
 function NewsPage() {
-  return <PublicLayout><div className="page-heading container"><Eyebrow>Informação e movimento</Eyebrow><h1>O que acontece<br /><em>na nossa rede.</em></h1><p>Notícias, histórias e conteúdos que aproximam quem vive a cultura do vaqueiro.</p></div><section className="container listing-section"><div className="listing-toolbar"><div className="filter-pills"><button className="pill active">Todos</button><button className="pill">Institucional</button><button className="pill">Formação</button><button className="pill">Comunidade</button></div><button className="search-button"><Search size={16} /> Buscar notícia</button></div><div className="news-grid news-grid-list">{[...news, ...news].map((item, index) => <article className="news-card" key={`${item.title}-${index}`}><div className="news-image"><img src={item.image} alt="" /><span>{item.category}</span></div><div className="news-body"><span className="card-date">{item.date}</span><h3>{item.title}</h3><p>{item.excerpt}</p><button className="text-link" onClick={() => navigate('/noticias')}>Ler matéria <ArrowRight size={16} /></button></div></article>)}</div></section></PublicLayout>
+  const { items, loading, error } = usePublicContent('noticia')
+  return <PublicLayout><div className="page-heading container"><Eyebrow>Informação e movimento</Eyebrow><h1>O que acontece<br /><em>na nossa rede.</em></h1><p>Notícias publicadas e autorizadas pela equipe da ABRAVE.</p></div><section className="container listing-section">{loading ? <div className="association-data-state"><p>Carregando notícias...</p></div> : error ? <div className="association-alert">{error}</div> : items.length ? <div className="news-grid news-grid-list">{items.map(item => <article className="news-card" key={item.id}><div className="news-image">{item.image_url && <img src={item.image_url} alt="" />}<span>{item.category || 'Notícia'}</span></div><div className="news-body"><span className="card-date">{contentDate(item.published_at)}</span><h3>{item.title}</h3><p>{item.body || 'Conteúdo oficial da ABRAVE.'}</p>{item.video_url && <a className="text-link" href={item.video_url} target="_blank" rel="noreferrer">Assistir vídeo <ExternalLink size={15} /></a>}</div></article>)}</div> : <div className="association-data-state"><p>Nenhuma notícia oficial publicada.</p></div>}</section></PublicLayout>
 }
 
 function EventsPage() {
-  return <PublicLayout><div className="inner-hero inner-hero-events"><div className="container"><Eyebrow light>Agenda ABRAVE</Eyebrow><h1>Onde a rede<br /><em>se encontra.</em></h1><p>Encontros, conversas e experiências para fazer a cultura seguir em movimento.</p></div></div><section className="container event-section"><SectionHeading eyebrow="Próximos encontros" title="Marque na agenda." text="Acompanhe os próximos momentos de conexão da ABRAVE." /><div className="events-list">{events.map(event => <article className="event-row" key={event.title}><div className="event-date"><strong>{event.day}</strong><span>{event.month}</span></div><div className="event-info"><span className="event-tag">{event.tag}</span><h3>{event.title}</h3><p><MapPin size={15} />{event.place}</p></div><div className="event-time"><Clock3 size={16} />{event.time}</div><button className="circle-arrow"><ArrowRight size={17} /></button></article>)}</div></section><section className="event-cta"><div className="container"><div><Eyebrow light>Tem um evento?</Eyebrow><h2>Vamos colocar sua iniciativa<br /><em>no mapa da ABRAVE.</em></h2></div><ActionButton variant="light" onClick={() => navigate('/login')}>Falar com a equipe</ActionButton></div></section></PublicLayout>
+  const { items, loading, error } = usePublicContent('evento')
+  return <PublicLayout><div className="inner-hero inner-hero-events"><div className="container"><Eyebrow light>Agenda ABRAVE</Eyebrow><h1>Onde a rede<br /><em>se encontra.</em></h1><p>Eventos publicados e autorizados pela equipe da ABRAVE.</p></div></div><section className="container event-section"><SectionHeading eyebrow="Próximos encontros" title="Marque na agenda." text="Acompanhe os próximos momentos oficiais de conexão da ABRAVE." />{loading ? <div className="association-data-state"><p>Carregando agenda...</p></div> : error ? <div className="association-alert">{error}</div> : items.length ? <div className="events-list">{items.map(event => <article className="event-row" key={event.id}><div className="event-date"><strong>{event.starts_at ? new Date(event.starts_at).getDate() : '--'}</strong><span>{event.starts_at ? new Date(event.starts_at).toLocaleDateString('pt-BR', { month: 'short' }).replace('.', '') : '---'}</span></div><div className="event-info"><span className="event-tag">{event.event_status || 'Agenda'}</span><h3>{event.title}</h3><p><MapPin size={15} />{event.location || 'Local oficial a cadastrar'}</p></div><div className="event-time"><Clock3 size={16} />{event.starts_at ? new Date(event.starts_at).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) : 'Horário a cadastrar'}</div>{event.registration_url && <a className="circle-arrow" href={event.registration_url} target="_blank" rel="noreferrer"><ArrowRight size={17} /></a>}</article>)}</div> : <div className="association-data-state"><p>Nenhum evento oficial publicado.</p></div>}</section></PublicLayout>
 }
 
 function GalleryPage() {
@@ -183,19 +208,64 @@ function GalleryPage() {
 }
 
 function TransparencyPage() {
-  return <PublicLayout><div className="transparency-hero"><div className="container transparency-hero-inner"><div><Eyebrow light>Prestação de contas</Eyebrow><h1>Transparência para<br /><em>construir confiança.</em></h1><p>Informação pública, acessível e organizada sobre a atuação da ABRAVE.</p></div><div className="transparency-seal"><Landmark size={30} /><span>Portal oficial</span><strong>ABRAVE</strong><small>dados demonstrativos</small></div></div></div><section className="container transparency-section"><div className="transparency-toolbar"><div><Eyebrow>Visão geral</Eyebrow><h2>Resumo financeiro · 2026</h2></div><button className="download-button"><Download size={16} /> Baixar relatório completo</button></div><div className="transparency-metrics"><div><span>Receitas no período</span><strong>R$ 428.300</strong><small className="positive">↑ 12,4% vs. 2025</small></div><div><span>Despesas no período</span><strong>R$ 291.740</strong><small>68,1% das receitas</small></div><div><span>Saldo do período</span><strong>R$ 136.560</strong><small className="positive">Dentro do planejado</small></div></div><div className="transparency-table-card"><div className="table-head"><div><h3>Publicações recentes</h3><p>Documentos autorizados para consulta pública.</p></div><button className="text-link">Ver todos <ArrowRight size={16} /></button></div><table><thead><tr><th>Documento</th><th>Competência</th><th>Publicado em</th><th>Ação</th></tr></thead><tbody><tr><td><FileText size={17} />Relatório financeiro anual</td><td>2025</td><td>15 jan 2026</td><td><button className="table-action"><Eye size={15} /> Visualizar</button></td></tr><tr><td><Receipt size={17} />Prestação de contas · 3º tri</td><td>Jul–Set 2026</td><td>12 out 2026</td><td><button className="table-action"><Eye size={15} /> Visualizar</button></td></tr><tr><td><FileText size={17} />Plano orçamentário</td><td>2026</td><td>20 fev 2026</td><td><button className="table-action"><Eye size={15} /> Visualizar</button></td></tr></tbody></table></div></section></PublicLayout>
+  const currentYear = new Date().getFullYear()
+  const [year, setYear] = useState(currentYear)
+  const [month, setMonth] = useState('')
+  const [data, setData] = useState({ periods: [], documents: [] })
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
+  useEffect(() => {
+    let active = true
+    setLoading(true)
+    const query = new URLSearchParams({ year: String(year) })
+    if (month) query.set('month', month)
+    fetch(`/api/transparency?${query.toString()}`).then(async response => {
+      const payload = await response.json().catch(() => ({}))
+      if (!response.ok) throw new Error(payload.error || 'Não foi possível carregar a transparência.')
+      if (active) { setData(payload); setError('') }
+    }).catch(requestError => { if (active) setError(requestError.message) }).finally(() => { if (active) setLoading(false) })
+    return () => { active = false }
+  }, [year, month])
+  const selected = data.periods[0]
+  const months = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro']
+  return <PublicLayout><div className="transparency-hero"><div className="container transparency-hero-inner"><div><Eyebrow light>Prestação de contas</Eyebrow><h1>Transparência para<br /><em>construir confiança.</em></h1><p>Informação consolidada, aprovada e publicada pela ABRAVE, sem exposição de dados pessoais.</p></div><div className="transparency-seal"><Landmark size={30} /><span>Portal oficial</span><strong>ABRAVE</strong><small>dados aprovados</small></div></div></div><section className="container transparency-section"><div className="transparency-toolbar"><div><Eyebrow>Consulta pública</Eyebrow><h2>Demonstrativos financeiros</h2><p>Somente períodos fechados, revisados e aprovados são exibidos.</p></div><div className="transparency-filters"><label>Ano<select value={year} onChange={event => setYear(Number(event.target.value))}><option>{currentYear}</option><option>{currentYear - 1}</option><option>{currentYear - 2}</option></select></label><label>Mês<select value={month} onChange={event => setMonth(event.target.value)}><option value="">Todos</option>{months.map((label, index) => <option key={label} value={index + 1}>{label}</option>)}</select></label></div></div>{error && <div className="association-alert">{error}</div>}{loading ? <div className="association-data-state"><p>Carregando demonstrativos publicados...</p></div> : selected ? <><div className="transparency-metrics"><div><span>Receitas no período</span><strong>{moneyPublic(selected.revenue)}</strong><small>Receitas confirmadas</small></div><div><span>Despesas no período</span><strong>{moneyPublic(selected.expenses)}</strong><small>Despesas confirmadas</small></div><div><span>Saldo consolidado</span><strong>{moneyPublic(selected.balance)}</strong><small className={selected.balance >= 0 ? 'positive' : ''}>{selected.entries} lançamentos consolidados</small></div></div><div className="transparency-table-card"><div className="table-head"><div><h3>{String(selected.month).padStart(2, '0')}/{selected.year}</h3><p>Período aprovado e publicado em {new Date(selected.publishedAt).toLocaleDateString('pt-BR')}.</p></div><a className="download-button" href={`/api/transparency/reports/${selected.id}.pdf`} target="_blank" rel="noreferrer"><Download size={16} /> Baixar PDF</a></div><table><thead><tr><th>Categoria</th><th>Tipo</th><th>Valor</th></tr></thead><tbody>{selected.categories.length ? selected.categories.map(item => <tr key={`${item.entryType}-${item.category}`}><td>{item.category}</td><td>{item.entryType === 'receita' ? 'Receita' : 'Despesa'}</td><td>{moneyPublic(item.amount)}</td></tr>) : <tr><td colSpan="3">Nenhum lançamento no período aprovado.</td></tr>}</tbody></table></div></> : <div className="transparency-table-card"><div className="association-data-state"><p>Nenhum período publicado para os filtros selecionados.</p></div></div>}<div className="transparency-table-card transparency-documents"><div className="table-head"><div><h3>Documentos autorizados</h3><p>Materiais institucionais publicados pela equipe responsável.</p></div></div>{data.documents.length ? <table><tbody>{data.documents.map(item => <tr key={`${item.documentType}-${item.id}`}><td><FileText size={17} />{item.title}</td><td>{item.documentType}</td><td>{new Date(item.publishedAt).toLocaleDateString('pt-BR')}</td></tr>)}</tbody></table> : <p className="association-muted">Nenhum documento público cadastrado.</p>}</div></section></PublicLayout>
+}
+
+function moneyPublic(value) {
+  return Number(value || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
 }
 
 function LoginPage() {
-  const [error, setError] = useState(false)
-  function submit(e) { e.preventDefault(); setError(false); navigate('/associado') }
-  return <div className="auth-page"><div className="auth-aside"><button className="auth-brand" onClick={() => navigate('/')}><img src={logo} alt="ABRAVE" /></button><div className="auth-aside-copy"><Eyebrow light>Área reservada</Eyebrow><h1>O que é seu,<br /><em>mais perto.</em></h1><p>Acesse sua área para acompanhar sua associação, carteirinha e oportunidades da rede ABRAVE.</p></div><span className="auth-aside-foot">ABRAVE · Associação Brasileira de Vaqueiros</span></div><div className="auth-form-wrap"><button className="back-link" onClick={() => navigate('/')}><ChevronRight size={16} className="back-chevron" /> Voltar ao site</button><div className="auth-form"><div className="auth-form-heading"><Eyebrow>Área do associado</Eyebrow><h2>Bem-vindo de volta.</h2><p>Entre com seus dados para acessar sua conta.</p></div><form onSubmit={submit}><label>E-mail<input type="email" required placeholder="voce@email.com" /></label><label>Senha<div className="input-with-icon"><input type="password" required placeholder="Digite sua senha" /><Eye size={17} /></div></label><div className="form-row-between"><label className="check-label"><input type="checkbox" /> <span>Lembrar de mim</span></label><button type="button" className="forgot-link">Esqueci minha senha</button></div>{error && <p className="error-message">Confira seus dados e tente novamente.</p>}<ActionButton type="submit" full>Entrar na minha área</ActionButton></form><div className="auth-divider"><span>ou</span></div><p className="auth-help">Ainda não é associado? <button onClick={() => navigate('/associe-se')}>Associe-se agora <ArrowRight size={14} /></button></p><p className="demo-access"><ShieldCheck size={14} /> Protótipo: qualquer e-mail e senha permitem visualizar a área.</p></div></div></div>
+  const query = new URLSearchParams(window.location.search)
+  const isAdminLogin = query.get('admin') === '1'
+  const [mode, setMode] = useState(isAdminLogin ? 'login' : query.get('first') ? 'first' : query.get('reset') ? 'reset' : 'login')
+  const [error, setError] = useState('')
+  const [message, setMessage] = useState('')
+  const [busy, setBusy] = useState(false)
+  async function submit(event) {
+    event.preventDefault(); setBusy(true); setError(''); setMessage('')
+    const values = Object.fromEntries(new FormData(event.currentTarget))
+    try {
+      const endpoint = mode === 'first' ? '/api/member/account' : mode === 'reset' ? '/api/auth/request-password-reset' : '/api/auth/sign-in/email'
+      const body = mode === 'first' ? { cpf: values.cpf, email: values.email, password: values.password } : mode === 'reset' ? { email: values.email, redirectTo: `${window.location.origin}/login` } : { email: values.email, password: values.password, rememberMe: true }
+      const response = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'include', body: JSON.stringify(body) })
+      const payload = await response.json().catch(() => ({}))
+      if (!response.ok) throw new Error(payload.error || 'Não foi possível concluir a operação.')
+      if (mode === 'login') go(isAdminLogin ? '/admin' : '/associado')
+      else { setMessage(mode === 'first' ? 'Acesso criado. Entre com seu e-mail e senha.' : 'Se o e-mail estiver cadastrado, você receberá as instruções de recuperação.') ; setMode('login') }
+    } catch (requestError) { setError(requestError.message) } finally { setBusy(false) }
+  }
+  const heading = mode === 'first' ? 'Crie seu primeiro acesso.' : mode === 'reset' ? 'Recupere sua senha.' : isAdminLogin ? 'Acesso da diretoria.' : 'Bem-vindo de volta.'
+  return <div className="auth-page"><div className="auth-aside"><button className="auth-brand" onClick={() => navigate('/')}><img src={logo} alt="ABRAVE" /></button><div className="auth-aside-copy"><Eyebrow light>Área reservada</Eyebrow><h1>O que é seu,<br /><em>mais perto.</em></h1><p>Acesse sua área para acompanhar sua associação, carteirinha e oportunidades da rede ABRAVE.</p></div><span className="auth-aside-foot">ABRAVE · Associação Brasileira de Vaqueiros</span></div><div className="auth-form-wrap"><button className="back-link" onClick={() => navigate('/')}><ChevronRight size={16} className="back-chevron" /> Voltar ao site</button><div className="auth-form"><div className="auth-form-heading"><Eyebrow>{isAdminLogin ? 'Área da diretoria' : 'Área do associado'}</Eyebrow><h2>{heading}</h2><p>{mode === 'first' ? 'Use o CPF e o e-mail já informados no cadastro ativo.' : mode === 'reset' ? 'Enviaremos um link caso exista uma conta correspondente.' : 'Entre com seus dados para acessar sua conta.'}</p></div>{message && <p className="success-message">{message}</p>}{error && <p className="error-message">{error}</p>}<form onSubmit={submit}>{mode === 'first' && <label>CPF<input name="cpf" required placeholder="000.000.000-00" /></label>}<label>E-mail<input name="email" type="email" required placeholder="voce@email.com" /></label>{mode !== 'reset' && <label>Senha<input name="password" type="password" required minLength="8" placeholder="Mínimo de 8 caracteres" /></label>}{mode === 'login' && <div className="form-row-between"><label className="check-label"><input type="checkbox" /> <span>Lembrar de mim</span></label><button type="button" className="forgot-link" onClick={() => setMode('reset')}>Esqueci minha senha</button></div>}<ActionButton type="submit" full>{busy ? 'Aguarde...' : mode === 'first' ? 'Criar meu acesso' : mode === 'reset' ? 'Enviar recuperação' : isAdminLogin ? 'Entrar no painel' : 'Entrar na minha área'}</ActionButton></form><div className="auth-divider"><span>ou</span></div><p className="auth-help">{isAdminLogin ? 'Contas da diretoria são provisionadas pela administração.' : mode === 'login' ? <>Primeiro acesso? <button onClick={() => setMode('first')}>Ative sua conta <ArrowRight size={14} /></button></> : <button onClick={() => setMode('login')}>Voltar ao login <ArrowRight size={14} /></button>}</p><p className="demo-access"><ShieldCheck size={14} /> Sessão individual protegida por autenticação do servidor.</p></div></div></div>
 }
 
-function PrivateShell({ children, admin = false }) {
+function PrivateShell({ children, admin = false, currentUser }) {
   const path = window.location.pathname
-  const links = admin ? [{ label: 'Visão geral', path: '/admin', icon: BarChart3 }, { label: 'Associados', path: '/admin', icon: UsersRound }, { label: 'Financeiro', path: '/admin/financeiro', icon: CircleDollarSign }, { label: 'Conteúdos', path: '/admin', icon: Newspaper }, { label: 'Configurações', path: '/admin', icon: Settings }] : [{ label: 'Resumo', path: '/associado', icon: BarChart3 }, { label: 'Minha carteirinha', path: '/carteirinha', icon: BadgeCheck }, { label: 'Anuidades e PIX', path: '/associado', icon: WalletCards }, { label: 'Meus dados', path: '/associado', icon: UserRound }]
-  return <div className="private-app"><aside className="private-sidebar"><button className="private-brand" onClick={() => navigate('/')}><img src={logo} alt="ABRAVE" /><span>ABRAVE <small>{admin ? 'painel administrativo' : 'área do associado'}</small></span></button><div className="private-nav-label">Menu principal</div><nav>{links.map(({ label, path: itemPath, icon: Icon }) => <button key={label} className={path === itemPath && (label !== 'Associados' && label !== 'Anuidades e PIX') ? 'private-active' : ''} onClick={() => navigate(itemPath)}><Icon size={18} />{label}{(label === 'Anuidades e PIX' || label === 'Associados') && <span className="nav-badge">2</span>}</button>)}</nav><div className="private-sidebar-bottom"><div className="security-note"><ShieldCheck size={17} /><span>Ambiente seguro<br /><small>dados protegidos</small></span></div><button className="logout" onClick={() => navigate('/')}><ExternalLink size={16} /> Sair da conta</button></div></aside><div className="private-content"><header className="private-topbar"><div className="private-breadcrumb"><span>ABRAVE</span><ChevronRight size={15} /><strong>{admin ? 'Painel administrativo' : 'Área do associado'}</strong></div><div className="private-user-actions"><button className="icon-button"><Bell size={18} /><span className="notification-dot" /></button><div className="private-user"><span className="user-avatar">{admin ? 'JA' : 'MS'}</span><div><strong>{admin ? 'José Augusto' : 'Marcos Silva'}</strong><small>{admin ? 'Diretoria' : 'Associado ABRAVE'}</small></div><ChevronRight size={15} /></div></div></header><main className="private-main">{children}</main></div></div>
+  const links = admin ? [{ label: 'Visão geral', path: '/admin', icon: BarChart3 }, { label: 'Associados', path: '/admin/associados', icon: UsersRound }, { label: 'Filiações', path: '/admin/filiacoes', icon: ClipboardList }, { label: 'Anuidades', path: '/admin/anuidades', icon: WalletCards }, { label: 'Pagamentos PIX', path: '/admin/pix', icon: Receipt }, { label: 'Financeiro', path: '/admin/financeiro', icon: CircleDollarSign }, { label: 'Transparência', path: '/admin/transparencia', icon: Landmark }, { label: 'Eventos', path: '/admin/eventos', icon: CalendarDays }, { label: 'Notícias', path: '/admin/noticias', icon: Newspaper }, { label: 'Comunicados', path: '/admin/comunicados', icon: Bell }, { label: 'Documentos', path: '/admin/documentos', icon: FileText }, { label: 'Diretoria', path: '/admin/diretoria', icon: UserRound }, { label: 'Usuários', path: '/admin/usuarios', icon: UserCheck }, { label: 'Permissões', path: '/admin/permissoes', icon: Settings }, { label: 'Auditoria', path: '/admin/auditoria', icon: ShieldCheck }] : [{ label: 'Meu painel', path: '/associado', icon: BarChart3 }, { label: 'Meu perfil', path: '/associado/perfil', icon: UserRound }, { label: 'Minha carteirinha', path: '/carteirinha', icon: BadgeCheck }, { label: 'Anuidades e pagamentos', path: '/associado/anuidades', icon: WalletCards }, { label: 'Documentos', path: '/associado/documentos', icon: FileText }, { label: 'Comunicados', path: '/associado/comunicados', icon: Bell }, { label: 'Solicitações', path: '/associado/solicitacoes', icon: Mail }, { label: 'Alterar senha', path: '/associado/senha', icon: LockKeyhole }]
+  async function logout() { await fetch('/api/auth/sign-out', { method: 'POST', credentials: 'include' }); navigate('/login') }
+  const displayName = admin ? 'José Augusto' : currentUser?.full_name || currentUser?.name || 'Associado'
+  const initials = displayName.split(' ').map(part => part[0]).slice(0, 2).join('').toUpperCase()
+  return <div className="private-app"><aside className="private-sidebar"><button className="private-brand" onClick={() => navigate('/')}><img src={logo} alt="ABRAVE" /><span>ABRAVE <small>{admin ? 'painel administrativo' : 'área do associado'}</small></span></button><div className="private-nav-label">Menu principal</div><nav>{links.map(({ label, path: itemPath, icon: Icon }) => <button key={label} className={path === itemPath ? 'private-active' : ''} onClick={() => navigate(itemPath)}><Icon size={18} />{label}</button>)}</nav><div className="private-sidebar-bottom"><div className="security-note"><ShieldCheck size={17} /><span>Ambiente seguro<br /><small>dados protegidos</small></span></div><button className="logout" onClick={admin ? () => navigate('/') : logout}><ExternalLink size={16} /> Sair da conta</button></div></aside><div className="private-content"><header className="private-topbar"><div className="private-breadcrumb"><span>ABRAVE</span><ChevronRight size={15} /><strong>{admin ? 'Painel administrativo' : 'Área do associado'}</strong></div><div className="private-user-actions"><button className="icon-button"><Bell size={18} /></button><div className="private-user"><span className="user-avatar">{admin ? 'JA' : initials}</span><div><strong>{displayName}</strong><small>{admin ? 'Diretoria' : 'Associado ABRAVE'}</small></div><ChevronRight size={15} /></div></div></header><main className="private-main">{children}</main></div></div>
 }
 
 function MemberDashboard() {
@@ -254,7 +324,7 @@ function App() {
     if (path === '/missao-valores') return <MissionValuesPage />
     if (path === '/diretoria') return <DirectorsPage />
     if (path === '/estatuto') return <StatutePage />
-    if (path === '/associe-se') return <SignupPage />
+    if (path === '/associe-se') return <AssociationSignupPage Layout={PublicLayout} />
     if (path === '/associados') return <AssociatesPage />
     if (path === '/noticias') return <NewsPage />
     if (path === '/eventos') return <EventsPage />
@@ -262,10 +332,9 @@ function App() {
     if (path === '/transparencia') return <TransparencyPage />
     if (path === '/contato') return <ContactPage />
     if (path === '/login') return <LoginPage />
-    if (path === '/associado') return <MemberDashboard />
-    if (path === '/carteirinha') return <CardPage />
-    if (path === '/admin/financeiro') return <AdminDashboard finance />
-    if (path === '/admin') return <AdminDashboard />
+    if (path === '/associado' || path.startsWith('/associado/')) return <MemberAssociationPage Shell={PrivateShell} />
+    if (path === '/carteirinha') return <DigitalAssociationCardPage Shell={PrivateShell} />
+    if (path.startsWith('/admin')) return <AdminPortalPage Shell={PrivateShell} />
     return <HomePage />
   }, [path])
   return page

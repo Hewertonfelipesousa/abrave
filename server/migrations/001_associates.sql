@@ -1,0 +1,81 @@
+CREATE TABLE IF NOT EXISTS association_applications (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  protocol VARCHAR(32) NOT NULL,
+  full_name VARCHAR(180) NOT NULL,
+  cpf VARCHAR(11) NOT NULL,
+  rg VARCHAR(40) NULL,
+  birth_date DATE NOT NULL,
+  photo_storage_key VARCHAR(255) NULL,
+  phone VARCHAR(30) NOT NULL,
+  whatsapp VARCHAR(30) NULL,
+  email VARCHAR(180) NOT NULL,
+  cep VARCHAR(12) NOT NULL,
+  address_line VARCHAR(220) NOT NULL,
+  city VARCHAR(100) NOT NULL,
+  state CHAR(2) NOT NULL,
+  sport_nickname VARCHAR(100) NULL,
+  vaquejada_role VARCHAR(100) NOT NULL,
+  category VARCHAR(100) NOT NULL,
+  status VARCHAR(40) NOT NULL DEFAULT 'Pendente',
+  review_notes TEXT NULL,
+  submitted_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  UNIQUE KEY uq_application_protocol (protocol),
+  UNIQUE KEY uq_application_cpf (cpf),
+  KEY idx_application_status (status),
+  KEY idx_application_name (full_name),
+  KEY idx_application_submitted (submitted_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS association_documents (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  application_id BIGINT UNSIGNED NOT NULL,
+  document_type VARCHAR(80) NOT NULL,
+  file_name VARCHAR(180) NOT NULL,
+  storage_key VARCHAR(255) NOT NULL,
+  content_type VARCHAR(120) NULL,
+  status VARCHAR(30) NOT NULL DEFAULT 'Recebido',
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  KEY idx_document_application (application_id),
+  CONSTRAINT fk_document_application FOREIGN KEY (application_id) REFERENCES association_applications(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS association_status_events (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  application_id BIGINT UNSIGNED NOT NULL,
+  from_status VARCHAR(40) NULL,
+  to_status VARCHAR(40) NOT NULL,
+  note TEXT NULL,
+  actor_label VARCHAR(120) NOT NULL DEFAULT 'Sistema ABRAVE',
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  KEY idx_status_event_application (application_id),
+  CONSTRAINT fk_status_event_application FOREIGN KEY (application_id) REFERENCES association_applications(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS associates (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  application_id BIGINT UNSIGNED NOT NULL,
+  registration_number VARCHAR(40) NOT NULL,
+  full_name VARCHAR(180) NOT NULL,
+  cpf VARCHAR(11) NOT NULL,
+  photo_storage_key VARCHAR(255) NULL,
+  email VARCHAR(180) NOT NULL,
+  phone VARCHAR(30) NOT NULL,
+  city VARCHAR(100) NOT NULL,
+  state CHAR(2) NOT NULL,
+  category VARCHAR(100) NOT NULL,
+  status VARCHAR(30) NOT NULL DEFAULT 'Ativo',
+  validity_date DATE NOT NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  UNIQUE KEY uq_associate_application (application_id),
+  UNIQUE KEY uq_associate_registration (registration_number),
+  UNIQUE KEY uq_associate_cpf (cpf),
+  KEY idx_associate_status (status),
+  KEY idx_associate_name (full_name),
+  CONSTRAINT fk_associate_application FOREIGN KEY (application_id) REFERENCES association_applications(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

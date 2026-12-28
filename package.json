@@ -6,14 +6,20 @@
   "scripts": {
     "dev": "vite --host 0.0.0.0",
     "build": "vite build",
-    "preview": "vite preview --host 0.0.0.0"
+    "preview": "vite preview --host 0.0.0.0",
+    "migrate": "node server/migrate.js"
   },
   "dependencies": {
     "@vitejs/plugin-react": "latest",
-    "vite": "latest",
+    "better-auth": "^1.7.31",
+    "busboy": "^1.6.0",
+    "dotenv": "^18.0.10",
+    "lucide-react": "latest",
+    "mysql2": "^3.27.0",
+    "pdfkit": "^0.15.0",
+    "qrcode": "^1.5.4",
     "react": "latest",
     "react-dom": "latest",
-    "lucide-react": "latest"
-  },
-  "devDependencies": {}
+    "vite": "latest"
+  }
 }

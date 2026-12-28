@@ -1,0 +1,43 @@
+CREATE TABLE IF NOT EXISTS transparency_periods (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  period_year SMALLINT UNSIGNED NOT NULL,
+  period_month TINYINT UNSIGNED NOT NULL,
+  status VARCHAR(30) NOT NULL DEFAULT 'Aberto',
+  period_start DATE NOT NULL,
+  period_end DATE NOT NULL,
+  snapshot JSON NULL,
+  closed_by VARCHAR(36) NULL,
+  closed_at DATETIME NULL,
+  reviewed_by VARCHAR(36) NULL,
+  reviewed_at DATETIME NULL,
+  approved_by VARCHAR(36) NULL,
+  approved_at DATETIME NULL,
+  published_at DATETIME NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  UNIQUE KEY uq_transparency_period (period_year, period_month),
+  KEY idx_transparency_status (status, period_end),
+  CONSTRAINT fk_transparency_closed_by FOREIGN KEY (closed_by) REFERENCES `user` (id) ON DELETE SET NULL,
+  CONSTRAINT fk_transparency_reviewed_by FOREIGN KEY (reviewed_by) REFERENCES `user` (id) ON DELETE SET NULL,
+  CONSTRAINT fk_transparency_approved_by FOREIGN KEY (approved_by) REFERENCES `user` (id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS transparency_documents (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  period_id BIGINT UNSIGNED NULL,
+  title VARCHAR(220) NOT NULL,
+  document_type VARCHAR(50) NOT NULL DEFAULT 'Relatório financeiro',
+  status VARCHAR(30) NOT NULL DEFAULT 'Rascunho',
+  public_reference VARCHAR(160) NULL,
+  approved_by VARCHAR(36) NULL,
+  approved_at DATETIME NULL,
+  published_at DATETIME NULL,
+  created_by VARCHAR(36) NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  KEY idx_transparency_document_public (status, published_at),
+  CONSTRAINT fk_transparency_document_period FOREIGN KEY (period_id) REFERENCES transparency_periods (id) ON DELETE SET NULL,
+  CONSTRAINT fk_transparency_document_approved_by FOREIGN KEY (approved_by) REFERENCES `user` (id) ON DELETE SET NULL,
+  CONSTRAINT fk_transparency_document_created_by FOREIGN KEY (created_by) REFERENCES `user` (id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
